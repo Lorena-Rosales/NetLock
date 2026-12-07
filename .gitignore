@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+llave_privada.pem
+llave_privada.protegida
+llave_privada.protegida.tmp
+macs_autorizadas.json
+historial.json
+ids_recibidos.json
+recibidos/
+temporal/
