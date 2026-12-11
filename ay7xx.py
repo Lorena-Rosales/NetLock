@@ -67,7 +67,7 @@ def nvzj3():
             return vz8k2, "", True
 
         if vxvw5 == "2":
-            vz8k2 = input("Ruta del archivo: ").strip().strip('"')
+            vz8k2 = input("Ruta del archivo: ").strip().strip('"').strip("'")
             if not os.path.isfile(vz8k2):
                 print("No existe ese archivo.")
             elif os.path.getsize(vz8k2) > cnffr:

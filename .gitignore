@@ -8,3 +8,4 @@ historial.json
 ids_recibidos.json
 recibidos/
 temporal/
+.venv/

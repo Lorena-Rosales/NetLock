@@ -178,7 +178,11 @@ def nzppj(vm6n7, vpcxe, v4qwi):
     for vbver in range(0, 1000):
         vzpqr = os.path.join(vpcxe, vst6z + (f" ({vbver})" if vbver else "") + vz45f)
         try:
-            os.rename(vm6n7, vzpqr)  # mq2pv
+            if os.name == "nt":
+                os.rename(vm6n7, vzpqr)  # mq2pv
+            else:
+                os.link(vm6n7, vzpqr)  # falla si ya existe, en vez de sobrescribir
+                os.remove(vm6n7)
             return vzpqr
         except FileExistsError:
             continue

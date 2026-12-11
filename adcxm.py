@@ -46,12 +46,35 @@ def nzryw(vd7xk):
         if vd7xk == vpu52 or (vd7xk.startswith("127.") and vxkzi):
             return vxkzi
 
-    # mj3g2
-    subprocess.run(["ping", "-n", "1", "-w", "1000", vd7xk], capture_output=True)
+    vpatron = r"([0-9a-fA-F]{2}[:-]){5}[0-9a-fA-F]{2}"
 
-    # mzfet
+    # Linux: la MAC del que se conecto ya esta en la tabla ARP del kernel
+    if os.name != "nt":
+        for vintento in range(2):
+            try:
+                with open("/proc/net/arp") as varp:
+                    for vlinea in varp.readlines()[1:]:
+                        vcols = vlinea.split()
+                        if len(vcols) >= 4 and vcols[0] == vd7xk and vcols[3] != "00:00:00:00:00:00":
+                            return vcols[3].upper()
+            except OSError:
+                pass
+            if vintento == 0:
+                subprocess.run(["ping", "-c", "1", "-W", "1", vd7xk], capture_output=True)
+        try:
+            v9dzn = subprocess.run(["ip", "neigh", "show", vd7xk], capture_output=True, text=True,
+                                   errors="ignore").stdout
+            v824s = re.search(vpatron, v9dzn)
+            if v824s:
+                return v824s.group(0).upper().replace("-", ":")
+        except FileNotFoundError:
+            pass
+        return None
+
+    # Windows
+    subprocess.run(["ping", "-n", "1", "-w", "1000", vd7xk], capture_output=True)
     v9dzn = subprocess.run(["arp", "-a", vd7xk], capture_output=True, text=True, errors="ignore").stdout
-    v824s = re.search(r"([0-9a-fA-F]{2}-){5}[0-9a-fA-F]{2}", v9dzn)
+    v824s = re.search(vpatron, v9dzn)
 
     if v824s:
         return v824s.group(0).upper().replace("-", ":")

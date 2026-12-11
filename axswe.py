@@ -83,7 +83,7 @@ def nw8g8():
     for v37uz, vsqvs in enumerate(v93qf, start=1):
         veuy2 = vsqvs.get("kh25f")
         vgub7 = "llave " + nivd5(veuy2) if veuy2 else "llave aun no conocida"
-        print(f"  {v37uz}) {vsqvs.get("kpmu6", '')}  -  {vsqvs["kwyc4"]}  ({vgub7})")
+        print(f"  {v37uz}) {vsqvs.get('kpmu6', '')}  -  {vsqvs['kwyc4']}  ({vgub7})")
 
 
 def nr3c7():

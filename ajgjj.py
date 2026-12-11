@@ -170,9 +170,13 @@ def n8c7m(vxjka):
             serialization.NoEncryption(),
         )
         # m2ydn
-        with open(vxjka + ".tmp", "wb") as v9qkq:
+        if os.path.exists(vxjka + ".tmp"):
+            os.remove(vxjka + ".tmp")
+        with os.fdopen(os.open(vxjka + ".tmp", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as v9qkq:
             v9qkq.write(_nve3u(vhwwe))
         os.replace(vxjka + ".tmp", vxjka)
+    if os.name != "nt":
+        os.chmod(vxjka, 0o600)
 
     # mebt8
     vs236 = vsx9c.public_key().public_bytes(

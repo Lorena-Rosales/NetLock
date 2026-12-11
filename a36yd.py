@@ -13,6 +13,8 @@ import json
 import os
 import shutil
 import socket
+import subprocess
+import sys
 import threading
 import time
 from datetime import datetime
@@ -34,7 +36,10 @@ cpt7n = 4  # m99h8
 cqw3u = 3
 cz8ds = 300  # msczh
 # mpfs5
-c562a = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "NetLock")
+if os.name == "nt":
+    c562a = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "NetLock")
+else:
+    c562a = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "NetLock")
 
 c93ea = {
     "1": "Se alteró el password cifrado",
@@ -127,7 +132,15 @@ class t7kpr:
 
     def nh8mg(self):
         os.makedirs(ciwjq, exist_ok=True)
-        os.startfile(ciwjq)
+        try:
+            if os.name == "nt":
+                os.startfile(ciwjq)
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", ciwjq])
+            else:
+                subprocess.Popen(["xdg-open", ciwjq], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except OSError as verr:
+            return {"ok": False, "k9x4m": f"No se pudo abrir la carpeta: {verr}"}
         return {"ok": True}
 
     # mm36u
@@ -209,7 +222,7 @@ class t7kpr:
         if not v2jm5["ok"]:
             return v2jm5
         if not v2jm5["autorizada"]:
-            return {"ok": False, "k9x4m": f"La MAC {v2jm5["kwyc4"]} no está registrada. Regístrala en MAC autorizadas."}
+            return {"ok": False, "k9x4m": f"La MAC {v2jm5['kwyc4']} no está registrada. Regístrala en MAC autorizadas."}
 
         vvhh5 = str(v58fe.get("password", ""))
         if len(vvhh5) < 8:
@@ -294,7 +307,7 @@ class t7kpr:
             self._nu2sn(1, "error", f"No se pudo conectar con el receptor: {vjabi}")
             return None
         if "kq8gn" not in vq6fe:
-            self._nu2sn(1, "error", f"El receptor no mandó la llave: {vq6fe.get("kvtdj")}")
+            self._nu2sn(1, "error", f"El receptor no mandó la llave: {vq6fe.get('kvtdj')}")
             return vq6fe  # m82ia
         v2xw2 = vq6fe["kq8gn"]
         if not isinstance(v2xw2, str):
@@ -613,10 +626,16 @@ class t7kpr:
 def neae8():
     # mi3ad
     # mtiun
-    shutil.rmtree(os.path.join(c562a, "EBWebView", "Default", "Cache"), ignore_errors=True)
+    shutil.rmtree(os.path.join(c562a, "EBWebView", "Default", "Cache"), ignore_errors=True)  # Windows
+    shutil.rmtree(os.path.join(c562a, "cache"), ignore_errors=True)  # Linux
 
 
 def nvnqk():
+    # versiones anteriores guardaban los datos de la ventana en ~/NetLock en Linux
+    vviejo = os.path.join(os.path.expanduser("~"), "NetLock")
+    if os.name != "nt" and os.path.isdir(vviejo) and not os.path.exists(c562a):
+        os.makedirs(os.path.dirname(c562a), exist_ok=True)
+        shutil.move(vviejo, c562a)
     os.makedirs(cmx8m, exist_ok=True)
     os.makedirs(ciwjq, exist_ok=True)
     neae8()
